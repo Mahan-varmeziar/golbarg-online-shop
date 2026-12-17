@@ -1,0 +1,75 @@
+.wrap {
+	padding: 32px 0 60px;
+	display: grid;
+	grid-template-columns: 240px 1fr;
+	gap: 30px;
+	align-items: flex-start;
+}
+
+.sidebar {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	padding: 20px;
+	position: sticky;
+	top: 90px;
+}
+
+.sidebar h3 {
+	font-size: 15px;
+	margin-bottom: 14px;
+}
+
+.catList {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-bottom: 22px;
+}
+
+.catList button {
+	text-align: right;
+	padding: 8px 10px;
+	border-radius: var(--radius-sm);
+	font-size: 13.5px;
+	color: var(--color-text);
+}
+
+.catList button.active {
+	background: var(--color-primary-light);
+	color: var(--color-primary-dark);
+	font-weight: 700;
+}
+
+.searchBox {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	font-size: 13.5px;
+}
+
+.topBar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 20px;
+}
+
+.topBar h1 {
+	font-size: 20px;
+}
+
+.count {
+	font-size: 13px;
+	color: var(--color-text-muted);
+}
+
+@media (max-width: 860px) {
+	.wrap {
+		grid-template-columns: 1fr;
+	}
+	.sidebar {
+		position: static;
+	}
+}

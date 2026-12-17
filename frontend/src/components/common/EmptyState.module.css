@@ -1,0 +1,17 @@
+.wrap {
+	text-align: center;
+	padding: 80px 20px;
+	color: var(--color-text-muted);
+}
+
+.icon {
+	font-size: 46px;
+	margin-bottom: 14px;
+}
+
+.title {
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--color-text);
+	margin-bottom: 8px;
+}

@@ -1,0 +1,8 @@
+[
+  { "id": "cat-1", "title": "مانتو", "slug": "manto", "image": "/static/images/products/manto1.jpg" },
+  { "id": "cat-2", "title": "شومیز و بلوز", "slug": "shomiz", "image": "/static/images/products/shomiz1.jpg" },
+  { "id": "cat-3", "title": "دامن", "slug": "daman", "image": "/static/images/products/daman1.jpg" },
+  { "id": "cat-4", "title": "شلوار", "slug": "shalvar", "image": "/static/images/products/shalvar1.jpg" },
+  { "id": "cat-5", "title": "کیف و اکسسوری", "slug": "accessory", "image": "/static/images/products/kif1.jpg" },
+  { "id": "cat-6", "title": "کفش", "slug": "kafsh", "image": "/static/images/products/kafsh1.jpg" }
+]

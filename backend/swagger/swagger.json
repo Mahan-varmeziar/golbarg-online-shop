@@ -1,0 +1,122 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Girls Fashion Shop API",
+    "version": "1.0.0",
+    "description": "REST API مربوط به فروشگاه اینترنتی لباس دخترانه"
+  },
+  "servers": [{ "url": "http://localhost:6501" }],
+  "tags": [
+    { "name": "Auth", "description": "احراز هویت با کد یکبار مصرف" },
+    { "name": "Products", "description": "مدیریت محصولات" },
+    { "name": "Categories", "description": "مدیریت دسته‌بندی‌ها" },
+    { "name": "Cart", "description": "سبد خرید" },
+    { "name": "Orders", "description": "سفارش‌ها" },
+    { "name": "User", "description": "پروفایل کاربر" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  },
+  "paths": {
+    "/auth/send-otp": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "ارسال کد تایید به شماره موبایل",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "type": "object", "properties": { "mobile": { "type": "string", "example": "09121234567" } } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "کد ارسال شد" } }
+      }
+    },
+    "/auth/check-otp": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "بررسی کد تایید و دریافت توکن",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": { "mobile": { "type": "string" }, "code": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "ورود موفق" } }
+      }
+    },
+    "/product": {
+      "get": {
+        "tags": ["Products"],
+        "summary": "دریافت لیست محصولات",
+        "parameters": [
+          { "name": "categoryId", "in": "query", "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "minPrice", "in": "query", "schema": { "type": "number" } },
+          { "name": "maxPrice", "in": "query", "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "لیست محصولات" } }
+      },
+      "post": {
+        "tags": ["Products"],
+        "summary": "ایجاد محصول جدید",
+        "responses": { "201": { "description": "محصول ایجاد شد" } }
+      }
+    },
+    "/product/{id}": {
+      "get": {
+        "tags": ["Products"],
+        "summary": "دریافت جزئیات یک محصول",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "جزئیات محصول" } }
+      }
+    },
+    "/category": {
+      "get": { "tags": ["Categories"], "summary": "دریافت دسته‌بندی‌ها", "responses": { "200": { "description": "لیست دسته‌بندی‌ها" } } }
+    },
+    "/cart": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "دریافت سبد خرید کاربر",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "سبد خرید" } }
+      }
+    },
+    "/cart/add": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "افزودن محصول به سبد خرید",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "بروزرسانی شد" } }
+      }
+    },
+    "/order": {
+      "get": {
+        "tags": ["Orders"],
+        "summary": "دریافت سفارش‌های من",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "لیست سفارش‌ها" } }
+      },
+      "post": {
+        "tags": ["Orders"],
+        "summary": "ثبت سفارش جدید",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "201": { "description": "سفارش ثبت شد" } }
+      }
+    },
+    "/user/profile": {
+      "get": {
+        "tags": ["User"],
+        "summary": "دریافت پروفایل کاربر",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "اطلاعات کاربر" } }
+      }
+    }
+  }
+}
